@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Physically aligned proprioceptive terrain property estimation, compliance-gated slip detection, and self-supervised visual lookahead perception for humanoid walking without foot force sensors.">
+  <meta property="og:title" content="Proprioceptive and Visual Terrain Property Estimation for Humanoid Walking Without Foot Force Sensors">
+  <meta property="og:description" content="Anonymous project page for IEEE Robotics and Automation Letters (RA-L) double-anonymous review.">
+  <meta property="og:image" content="static/images/poster.jpg">
+  <title>Proprioceptive and Visual Terrain Property Estimation for Humanoid Walking Without Foot Force Sensors</title>
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+  <!-- Hero Title & Anonymous Review Header -->
+  <header class="hero-header">
+    <div class="container">
+      <h1 class="publication-title">
+        Proprioceptive and Visual Terrain Property Estimation for Humanoid Walking Without Foot Force Sensors
+      </h1>
+      <div class="publication-authors">
+        Anonymous Authors
+        <span class="anon-badge">Double-Anonymous Review</span>
+      </div>
+      <div class="publication-venue">
+        Submitted to <em>IEEE Robotics and Automation Letters (RA-L)</em>
+      </div>
+
+      <div class="publication-links">
+        <a href="#supplementary-video" class="btn-pill">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Supplementary Video</span>
+        </a>
+        <a href="#overview" class="btn-pill">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>
+          <span>Framework Overview</span>
+        </a>
+        <a href="#hardware-validation" class="btn-pill">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+          <span>Real-Robot Validation</span>
+        </a>
+        <a href="#experimental-batches" class="btn-pill">
+          <svg viewBox="0 0 24 24"><path d="M3 5v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2H5c-1.11 0-2 .9-2 2zm12 4c0 1.66-1.34 3-3 3s-3-1.34-3-3 1.34-3 3-3 3 1.34 3 3z"/></svg>
+          <span>Experimental Protocol</span>
+        </a>
+        <span class="btn-pill btn-disabled" title="Source code, calibration scripts, and pretrained ONNX models will be released publicly upon acceptance to preserve double-anonymous review.">
+          <svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.53 11.53 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg>
+          <span>Code (Upon Acceptance)</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Narrated Supplementary Video -->
+  <section class="teaser-section" id="supplementary-video">
+    <div class="container">
+      <div class="video-frame">
+        <video id="main-video" controls preload="metadata" poster="static/images/poster.jpg">
+          <source src="static/videos/Suppl_video.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+      <div class="chapter-bar" aria-label="Video chapters">
+        <button class="chapter-btn" onclick="seekVideo(0)">0:00 · Motivation</button>
+        <button class="chapter-btn" onclick="seekVideo(12)">0:12 · Two-Stage Framework</button>
+        <button class="chapter-btn" onclick="seekVideo(38)">0:38 · Observability &amp; Cross-Sim Shortcuts</button>
+        <button class="chapter-btn" onclick="seekVideo(66)">1:06 · Real Softness (0–7.6 mm MoCap)</button>
+        <button class="chapter-btn" onclick="seekVideo(102)">1:42 · Force-Plate Truth &amp; PE Slip</button>
+        <button class="chapter-btn" onclick="seekVideo(129)">2:09 · Kinematic Reprojection &amp; Vision</button>
+      </div>
+      <p class="teaser-caption">
+        <strong>Supplementary Video (1080p, with English narration and subtitles).</strong> All real-world footage and metadata have been anonymized in accordance with IEEE RAS double-anonymous review guidelines.
+      </p>
+    </div>
+  </section>
+
+  <!-- Abstract & Four Core Contributions -->
+  <section class="section section-alt" id="abstract">
+    <div class="container-narrow">
+      <h2 class="section-title">Abstract</h2>
+      <p class="abstract-text">
+        Perceiving underfoot compliance and slip propensity enables humanoid robots to avoid non-geometric hazards invisible to 3-D mapping. Yet during normal bipedal walking without foot force sensors or active dragging, how joint and inertial signals reflect contact mechanics and how models trained across physics engines align with physical truth remain open questions. Grounded in the excitation asymmetry between continuous normal compression and Coulomb-cone-truncated tangential friction, we present a terrain perception framework for sensorless humanoids combining finite-thickness dynamic-sinkage equivalence and sole-midpoint kinematic alignment, a compliance-gated relative-baseline slip criterion addressing unidirectional cross-channel crosstalk, and an accelerometer-free dual-support kinematic odometry for self-supervised lookahead learning. Validated on a 29-DoF Unitree G1 with optical motion capture and six-axis force plates, softness readings increase strictly monotonically across five surfaces spanning 0–7.6&nbsp;mm compression and supervise low-contrast tape-free visual prediction (0.51–0.57&nbsp;mm leave-one-out error). Compliance-gated detection identifies low-friction overshoes in 16/16 passes with 0/8 false alarms, while exact 2<sup>7</sup> Shapley decomposition reveals actuator-torque shortcuts in multi-simulator co-training, separating 4/9 vs. single-engine 8/9 (seed &times; speed) experimental groups.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="contrib-grid">
+        <div class="contrib-card">
+          <h3>1. Bimodal Contact Observability &amp; Compliance-Gated Slip Detection</h3>
+          <p>Normal compliance is continuously excited by gravity (temporal memory cuts MAE by 62.6%), whereas tangential friction is truncated by the Coulomb sticking cone. Uncovering unidirectional cross-channel crosstalk (viscoelastic rebound inflates friction while rigid slip leaves softness unchanged within &minus;0.10 to +0.02&nbsp;mm), our compliance-gated criterion detects 16/16 low-friction passes with 0/8 false alarms.</p>
+        </div>
+        <div class="contrib-card amber">
+          <h3>2. Dynamic Sinkage Equivalence &amp; Sole-Midpoint Alignment</h3>
+          <p>Power-law finite-thickness solver parameterization and log-bilinear sinkage mapping unify incommensurable simulator stiffnesses. Resolving touchdown-pitch divergence between lowest-sphere penetration (1.25&nbsp;mm) and sole-midpoint sinkage (0.62&nbsp;mm) closes shallow-compression sim-to-real gaps across 0–7.6&nbsp;mm physical compression.</p>
+        </div>
+        <div class="contrib-card teal">
+          <h3>3. Multi-Simulator Torque-Shortcut Diagnosis &amp; Screening</h3>
+          <p>Balanced dual-simulator MAE (0.67 / 0.76&nbsp;mm) degrades real surface separation (4/9 vs. single-engine 8/9 groups). Exhaustive 2<sup>7</sup> = 128 exact coalition-replacement Shapley analysis proves co-training latches onto motor-torque shortcuts (&gt;3&times; pass SD), motivating a zero-sensor rigid-ground symmetry and repeatability check.</p>
+        </div>
+        <div class="contrib-card purple">
+          <h3>4. Impact-Resilient Kinematic Reprojection &amp; Tape-Free Vision</h3>
+          <p>Avoiding heel-strike accelerometer ringing amplified by near-field perspective (1/<em>Z</em>), velocity-consistent dual-support kinematic odometry cuts median foothold pixel error by 40.4% vs. contact-aided InEKF (7.32 vs. 12.28&nbsp;px across 13,272 pairs), supervising Orin-NX-viable lookahead vision on 1.3%–2.0% contrast tape-free mats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Overview -->
+  <section class="section" id="overview">
+    <div class="container">
+      <h2 class="section-title">System Overview</h2>
+      <div class="figure-box">
+        <img src="static/images/fig1_overview.png" alt="Framework Overview on Unitree G1">
+        <p class="figure-caption">
+          <strong>Two-stage proprioceptive and self-supervised visual terrain perception on the foot-sensorless Unitree G1.</strong>
+          <strong>Stage 1 (Top Right):</strong> Dual-branch temporal physical decoders (1-layer GRU + temporal self-attention + MLP, 107k parameters each, 0.96&nbsp;ms combined ONNX inference on Orin NX) estimate per-foot friction &mu; and nominal sinkage <em>s</em> from 1&nbsp;s (50 frames &times; 125-D) onboard joint and IMU observations.
+          <strong>Stage 2 (Bottom Right):</strong> Velocity-consistent dual-support kinematic odometry reprojects stance-median pseudo-labels onto historical head-camera keyframes within 5&nbsp;m (up to 40 cached keyframes at &ge;1&nbsp;m spacing), supervising a DINOv2-based reconstruction-gated visual decoder online within a 2&nbsp;Hz onboard budget.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real-World Hardware Evaluation -->
+  <section class="section section-alt" id="hardware-validation">
+    <div class="container">
+      <h2 class="section-title">Real-World Hardware &amp; Ground-Truth Validation</h2>
+
+      <!-- Showcase 1: Softness -->
+      <div class="eval-block">
+        <h3 class="eval-subtitle">1. Sole-Midpoint Kinematic Alignment &amp; Cross-Thickness Softness Calibration (0–7.6 mm)</h3>
+        <p class="eval-desc">
+          Evaluated across 70 counterbalanced thin-mat passes (1,698 steady steps) and 37 thick-mat passes (846 steps) with 16 NOKOV optical motion-capture cameras (100/200&nbsp;Hz), calibrated softness readings form flat plateaus inside mats, exhibit negligible drift from segment order, motor heating, or battery voltage, and increase strictly monotonically across rigid flooring, 7&nbsp;mm TPE (1.25&nbsp;mm compression), 9&nbsp;mm NBR (1.9–3.0&nbsp;mm), 16&nbsp;mm NBR (4.34&nbsp;mm), and 32&nbsp;mm NBR (7.56&nbsp;mm).
+        </p>
+        <div class="inline-video">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="static/videos/clip_softness.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="figure-box">
+          <img src="static/images/fig5_softness_real.png" alt="Real-world softness validation across five surfaces">
+          <p class="figure-caption">
+            <strong>Physical softness calibration across five surfaces.</strong> Matching simulated contact by kinematic sole-midpoint sinkage (open markers) rather than lowest-sphere peak penetration resolves the shallow-compression discrepancy on 7&nbsp;mm TPE (1.45–1.47&nbsp;mm simulated vs. 1.59–1.74&nbsp;mm real), while multi-centimeter NBR mats exhibit monotonic sublinear saturation.
+          </p>
+        </div>
+      </div>
+
+      <!-- Showcase 2: Friction & Crosstalk -->
+      <div class="eval-block">
+        <h3 class="eval-subtitle">2. Force-Plate Friction Calibration, Compliance-Gated Slip Detection &amp; Cross-Channel Coupling</h3>
+        <p class="eval-desc">
+          Across 74 horizontal pull trials on a 200&nbsp;Hz Bertec six-axis force plate (6 contact pairs) and 17 force-plate walking passes, normal-gait traction demand stays strictly inside the Coulomb sticking cone (median 0.097, 99th percentile 0.179), explaining why non-slipping surfaces share a steady sticking baseline (0.22–0.29). Lowering real runway kinetic friction from &mu;<sub>k</sub> = 0.306 to 0.240 via form-fitting polyethylene (PE) overshoes triggers micro-slip cues detected across 16/16 passes at both 0.3 and 0.4&nbsp;m/s (exact Mann–Whitney <em>p</em> = 7.8 &times; 10<sup>&minus;5</sup> per speed) with zero reverse crosstalk into softness (&minus;0.10 to +0.02&nbsp;mm) and 0/8 held-out false alarms.
+        </p>
+        <div class="inline-video">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="static/videos/clip_friction.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="figure-box">
+          <img src="static/images/fig6_friction_real.png" alt="Real-world friction calibration, PE slip detection, and crosstalk">
+          <p class="figure-caption">
+            <strong>Coulomb observability bound, PE overshoe slip detection, and unidirectional compliance crosstalk.</strong> Viscoelastic mat compression/rebound reshapes stance angular velocities and torques to inflate friction readings (+0.23 to +0.41), which our compliance-gated relative-baseline criterion systematically filters out prior to slip thresholding.
+          </p>
+        </div>
+      </div>
+
+      <!-- Showcase 3: Vision & Odometry -->
+      <div class="eval-block">
+        <h3 class="eval-subtitle">3. Impact-Resilient Kinematic Reprojection &amp; Tape-Free Low-Contrast Visual Lookahead</h3>
+        <p class="eval-desc">
+          Across 69 real passes with uninterpolated pelvis motion capture (13,272 camera–landing frame pairs), our accelerometer-free velocity-consistent dual-support kinematic odometry reduces median foothold pixel error by 40.4% compared with grid-tuned 1&nbsp;kHz/50&nbsp;Hz contact-aided right-InEKF (7.32&nbsp;px vs. 12.28&nbsp;px), outperforming InEKF across all lookahead horizons (0–2, 2–4, and 4–6&nbsp;s). Under causal leave-one-pass-out evaluation across 50 passes, self-supervised vision resolves pale TPE mats having only 1.3%–2.0% luminance contrast against the floor even with all red boundary tape inpainted out in both training and testing.
+        </p>
+        <div class="inline-video">
+          <video autoplay loop muted playsinline preload="metadata">
+            <source src="static/videos/clip_vision.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="figure-box">
+          <img src="static/images/fig7_projection_vision.png" alt="Self-supervised lookahead softness prediction and reprojection accuracy">
+          <p class="figure-caption">
+            <strong>Lookahead compliance prediction and keyframe reprojection accuracy.</strong> (a) Held-out Day&nbsp;A dark NBR Pass&nbsp;08 (1.94&nbsp;s ahead). (b) Held-out Day&nbsp;B pale TPE Pass&nbsp;02 (1.3% contrast, all red tape masked in training and testing, 1.90&nbsp;s ahead). (c) Dual-support foothold reprojection onto past keyframes. (d) Pixel error CDF over 13,272 real projections.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Summary of Experimental Batches -->
+  <section class="section" id="experimental-batches">
+    <div class="container">
+      <h2 class="section-title">Summary of Real-World Experimental Batches</h2>
+      <div class="table-wrap">
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Batch</th>
+              <th>Scale</th>
+              <th>Surfaces &amp; Speed Commands</th>
+              <th>External Ground Truth &amp; Evaluation Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pilot Screening (Day A)</strong></td>
+              <td>22 passes</td>
+              <td>Rigid, 7&nbsp;mm TPE, 9&nbsp;mm NBR (0.34–0.50&nbsp;m/s)</td>
+              <td>Onboard 1&nbsp;kHz state + 2&nbsp;Hz RGB; locks MuJoCo-only Model&nbsp;A prior to all subsequent batches; Day&nbsp;A LOO visual dataset.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Counterbalanced Main Study</strong></td>
+              <td>70 passes (1,698 steps)</td>
+              <td>6-segment ABCCBA: Rigid (22), 7&nbsp;mm TPE (24), 9&nbsp;mm NBR (24) at 0.3, 0.4, 0.5&nbsp;m/s</td>
+              <td>16-camera 100&nbsp;Hz NOKOV MoCap; input/history ablations, cross-simulator A–D benchmark, 69-pass (13,272-pair) reprojection evaluation, and 28-pass Day&nbsp;B auto-exposure visual dataset.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Force-Plate Gait &amp; Mass</strong></td>
+              <td>17 passes + 3 weighings</td>
+              <td>Rigid force-plate walkway (0.3–0.5&nbsp;m/s) &amp; static weighing</td>
+              <td>3 Bertec six-axis force plates + 100&nbsp;Hz MoCap; measures 361.71&nbsp;N (36.87&nbsp;kg) robot mass and normal-gait traction ratio distribution.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Sole Drag Calibration</strong></td>
+              <td>6 pairs, 74 pulls</td>
+              <td>Bare rubber &amp; PE overshoe on runway tile, metal plate, TPE, NBR</td>
+              <td>200&nbsp;Hz Bertec force plate + MoCap (zeroed before each pull); calibrates breakaway &mu;<sub>s</sub> and steady sliding kinetic &mu;<sub>k</sub>.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Thick-Mat Extension</strong></td>
+              <td>37 passes (846 steps)</td>
+              <td>Pre/post rigid (8+8), 16&nbsp;mm NBR (9), 32&nbsp;mm NBR (12) at 0.3, 0.4&nbsp;m/s</td>
+              <td>200&nbsp;Hz MoCap + 4-corner paired thickness markers; extends physical compression to 7.56&nbsp;mm and verifies 1.1&nbsp;h rigid calibration stability.</td>
+            </tr>
+            <tr>
+              <td><strong>6. PE Overshoe Slip Study</strong></td>
+              <td>16 passes (537 steps)</td>
+              <td>Form-fitting thin PE overshoes on rigid runway (0.3, 0.4&nbsp;m/s; 8 each)</td>
+              <td>200&nbsp;Hz MoCap paired with 16 same-day bare-sole rigid passes; validates compliance-gated slip detection (16/16 detected, 0/8 false alarms) and zero reverse crosstalk.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anonymous BibTeX -->
+  <section class="section section-alt" id="bibtex">
+    <div class="container-narrow">
+      <div class="bibtex-header">
+        <h2 class="section-title" style="margin:0;">BibTeX (Anonymous Review Placeholder)</h2>
+        <button class="copy-btn" onclick="copyBibtex(this)">Copy BibTeX</button>
+      </div>
+      <pre class="bibtex-code"><code id="bibtex-block">@article{anonymous2026terrain,
+  author  = {Anonymous Authors},
+  title   = {Proprioceptive and Visual Terrain Property Estimation for Humanoid Walking Without Foot Force Sensors},
+  journal = {Submitted to IEEE Robotics and Automation Letters (RA-L)},
+  year    = {2026},
+  note    = {Under double-anonymous review}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Anonymous project page prepared for <em>IEEE Robotics and Automation Letters (RA-L)</em> double-anonymous peer review.<br>
+        Layout inspired by the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>. Zero tracking scripts or external analytics are used on this page.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function seekVideo(seconds) {
+      var v = document.getElementById('main-video');
+      if (v) {
+        v.currentTime = seconds;
+        v.play();
+      }
+    }
+    function copyBibtex(btn) {
+      var txt = document.getElementById('bibtex-block').innerText;
+      navigator.clipboard.writeText(txt).then(function() {
+        var old = btn.innerText;
+        btn.innerText = 'Copied!';
+        setTimeout(function() { btn.innerText = old; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
