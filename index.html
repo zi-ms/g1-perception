@@ -82,14 +82,14 @@
         <div class="figure-box">
           <img src="static/images/fig6_friction_real.png" alt="Real-world friction calibration, PE slip detection, and coupling">
           <p class="figure-caption">
-            <strong>Coulomb observability bound, PE overshoe slip detection, and asymmetric cross-channel coupling.</strong> Viscoelastic mat compression and rebound alter stance angular velocities and torques to raise friction readings (+0.23 to +0.41); filtering by softness prevents soft mats from causing false slip alarms.
+            <strong>Coulomb observability bound, PE overshoe slip detection, and asymmetric cross-channel coupling.</strong> Viscoelastic mat compression and rebound alter stance angular velocities and torques to raise friction readings (+0.23 to +0.41); restricting threshold-based slip detection to confirmed rigid ground (<em>s</em><sub><em>f</em>,corr</sub> &le; 1.0&nbsp;mm) isolates rigid-floor slip from soft-ground rebound.
           </p>
         </div>
       </div>
 
       <!-- Showcase 3: Vision & Odometry -->
       <div class="eval-block">
-        <h3 class="eval-subtitle">3. Dual-Support Kinematic Reprojection &amp; Tape-Free Low-Contrast Visual Lookahead</h3>
+        <h3 class="eval-subtitle">3. Dual-Support Kinematic Reprojection &amp; Low-Contrast Visual Lookahead</h3>
         <p class="eval-desc">
           Across 69 real passes with measured pelvis motion capture (13,272 camera–landing frame pairs), accelerometer-free velocity-consistent dual-support kinematic odometry cuts median foothold pixel error by 40.4% compared with grid-tuned 1&nbsp;kHz/50&nbsp;Hz contact-aided right-InEKF (7.32&nbsp;px vs. 12.28&nbsp;px), outperforming InEKF across all lookahead horizons (0–2, 2–4, and 4–6&nbsp;s). Under leave-one-pass-out evaluation across 50 passes, self-supervised vision resolves pale TPE mats with only 1.3%–2.0% luminance contrast against the floor even when all red boundary tape is inpainted out in both training and testing.
         </p>
