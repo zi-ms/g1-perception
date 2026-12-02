@@ -80,7 +80,7 @@
     <div class="container-narrow">
       <h2 class="section-title">Abstract</h2>
       <p class="abstract-text">
-        Estimating underfoot compliance and slip helps humanoid robots avoid hazards invisible to 3-D mapping, yet how normal-gait proprioception reflects contact mechanics without foot force sensors or active dragging remains unclear. Analyzing why normal compression is excited on every step while tangential friction is bounded by the Coulomb cone, we study underfoot estimation and self-supervised lookahead vision on a 29-DoF Unitree G1 with motion capture and six-axis force plates. We match cross-simulator contact by dynamic sinkage and sole-midpoint compression, filter out soft mats before flagging rigid-ground friction drops, and reproject footholds onto past images via accelerometer-free dual-support kinematic odometry. Softness readings rise strictly monotonically across five surfaces spanning 0–7.6&nbsp;mm compression and supervise lookahead prediction on tape-free pale mats (0.51–0.57&nbsp;mm leave-one-out error). Softness-filtered detection identifies low-friction overshoes in 16/16 passes with 0/8 false alarms, while exact 2<sup>7</sup> Shapley analysis shows multi-simulator co-training relies spuriously on motor torques, separating 4/9 vs. single-simulator 8/9 (seed &times; speed) groups.
+        Ground friction and compliance directly affect the stability and walking safety of humanoid robots. Since vision cannot measure contact forces, robots need underfoot cues to supervise vision; yet without foot force sensors or active probing, perceiving underfoot properties in normal walking remains hard. We present an underfoot property estimation and visual lookahead method for humanoids without foot sensors. Bridging simulation training and visual identification, we train temporal decoders on joint and IMU histories with sole-midpoint sinkage labels to predict per-foot friction and compliance, excluding soft rebound to detect rigid-floor slip. Via dual-support kinematic odometry, the decoders label real images to self-supervise a visual network online for dense image-only prediction. Validated in simulation and on a Unitree G1 with motion capture and force plates, our method outperforms multi-simulator co-training in surface separation and contact-aided Kalman filtering in impact-resilient foothold projection. Experiments show reliable underfoot compliance and slip perception with online visual prediction of upcoming compliance.
       </p>
     </div>
 
@@ -99,8 +99,8 @@
           <p>Balanced dual-simulator MAE (0.67 / 0.76&nbsp;mm) degrades real surface separation (4/9 vs. single-simulator 8/9 groups). Exact 2<sup>7</sup> = 128 coalition-replacement Shapley analysis shows co-training over-relies on motor torques (&gt;3&times; pass SD); checking left–right symmetry and pass repeatability on rigid ground screens models without external sensors.</p>
         </div>
         <div class="contrib-card purple">
-          <h3>4. Dual-Support Kinematic Reprojection &amp; Tape-Free Vision</h3>
-          <p>Heel-strike accelerometer ringing perturbs inertial filters and is amplified by near-field perspective (1/<em>Z</em>). Velocity-consistent dual-support kinematic odometry cuts median foothold pixel error by 40.4% vs. contact-aided InEKF (7.32 vs. 12.28&nbsp;px across 13,272 pairs) and supervises real-time Orin-NX lookahead vision on 1.3%–2.0% contrast tape-free mats.</p>
+          <h3>4. Dual-Support Kinematic Reprojection &amp; Low-Contrast Vision</h3>
+          <p>Heel-strike accelerometer ringing perturbs inertial filters and is amplified by near-field perspective (1/<em>Z</em>). Velocity-consistent dual-support kinematic odometry cuts median foothold pixel error by 40.4% vs. contact-aided InEKF (7.32 vs. 12.28&nbsp;px across 13,272 pairs) and supervises real-time Orin-NX lookahead vision on unmarked, 1.3%–2.0% contrast mats.</p>
         </div>
       </div>
     </div>
